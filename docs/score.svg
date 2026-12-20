@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 260" width="1280" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">SCORES · 给乐谱换个写法</title>
+  <desc id="desc">同一小节的五线谱与简谱互转。C 大调，四四拍。E4、G4、A4、G4、E4 对应 3、5、6、5、3，第二拍为两个八分音符。</desc>
+  <defs>
+    <path id="s" d="M75 29H51Q50 18 37 18Q25 18 25 25Q25 32 43 35Q77 40 77 65Q77 95 39 95Q1 95 0 62H25Q26 76 40 76Q52 76 52 68Q52 61 31 57Q1 52 1 29Q1 0 38 0Q73 0 75 29Z"/>
+    <g id="word" fill-rule="evenodd">
+      <use xlink:href="#s"/>
+      <path d="M162 36H137Q135 21 123 21Q106 21 106 48T123 74Q136 74 138 58H163Q160 95 122 95Q80 95 80 48T123 0Q159 0 162 36Z"/>
+      <path d="M210 0Q166 0 166 48T210 95T254 48T210 0ZM210 21Q228 21 228 48T210 74T192 48T210 21Z"/>
+      <path d="M260 2H303Q338 2 338 32Q338 51 321 59L341 93H311L295 64H286V93H260ZM286 22V44H300Q312 44 312 33T300 22Z"/>
+      <path d="M345 2H413V22H371V37H409V56H371V73H414V93H345Z"/>
+      <use xlink:href="#s" x="418"/>
+    </g>
+    <!-- Bravura · Verovio 6.4.1 排版。保留谱面原始坐标，整体等比缩放。 -->
+    <path id="g-clef" transform="scale(.72 -.72)" d="M376 415l25 -145c3 -18 3 -18 29 -18c147 0 241 -113 241 -241c0 -113 -67 -198 -168 -238c-14 -6 -15 -5 -13 -17c11 -62 29 -157 29 -214c0 -170 -130 -200 -197 -200c-151 0 -190 98 -190 163c0 62 40 115 107 115c61 0 96 -47 96 -102c0 -58 -36 -85 -67 -94 c-23 -7 -32 -10 -32 -17c0 -13 26 -29 80 -29c59 0 159 18 159 166c0 47 -15 134 -27 201c-2 12 -4 11 -15 9c-20 -4 -46 -6 -69 -6c-245 0 -364 165 -364 339c0 202 153 345 297 464c12 10 11 12 9 24c-7 41 -14 106 -14 164c0 104 24 229 98 311c20 22 51 48 65 48 c11 0 37 -28 52 -50c41 -60 65 -146 65 -233c0 -153 -82 -280 -190 -381c-6 -6 -8 -7 -6 -19zM470 943c-61 0 -133 -96 -133 -252c0 -32 2 -66 6 -92c2 -13 6 -14 13 -8c79 69 174 159 174 270c0 55 -27 82 -60 82zM361 262l-21 128c-2 11 -4 12 -14 4 c-47 -38 -93 -75 -153 -142c-83 -94 -93 -173 -93 -232c0 -139 113 -236 288 -236c20 0 40 2 56 5c15 3 16 3 14 14l-50 298c-2 11 -4 12 -20 8c-61 -17 -100 -60 -100 -117c0 -46 30 -89 72 -107c7 -3 15 -6 15 -13c0 -6 -4 -11 -12 -11c-7 0 -19 3 -27 6 c-68 23 -115 87 -115 177c0 85 57 164 145 194c18 6 18 5 15 24zM430 103l49 -285c2 -12 4 -12 16 -6c56 28 94 79 94 142c0 88 -67 156 -148 163c-12 1 -13 -2 -11 -14z"/>
+    <path id="meter-four" transform="scale(.72 -.72)" d="M362 -74h73c11 0 15 -7 15 -19s-5 -19 -15 -19h-73v-59c0 -32 21 -38 31 -38s22 -6 22 -20s-10 -21 -20 -21h-213c-15 0 -19 11 -19 21s7 19 23 19c18 0 40 8 40 35v63h-186c-12 0 -20 7 -20 17c0 3 1 7 3 12l1 1v1l6 8c30 42 128 181 128 305c0 16 14 19 23 19 c8 0 53 -2 71 -2s59 2 68 2c8 0 15 -6 15 -15l-1 -3c-3 -12 -163 -239 -243 -307h135v84c0 12 5 18 9 23l95 115c6 7 11 9 20 9c11 0 12 -9 12 -17v-214z"/>
+    <path id="head" transform="scale(.72 -.72)" d="M97 -125c-54 0 -97 31 -97 83c0 86 88 167 198 167c57 0 97 -32 97 -83c0 -85 -109 -167 -198 -167z"/>
+  </defs>
+  <path fill="#f2fd32" d="M0 0H1280V260H0Z"/>
+  <g transform="translate(40 32)" fill="#121113">
+    <path d="M4 4H40V40H4Z" fill="#ed32b9"/><path d="M0 0H36V36H0Z"/>
+    <path d="M12 25V12L29 8V21" fill="none" stroke="#f2fd32" stroke-width="3"/>
+    <g fill="#f2fd32"><ellipse cx="9" cy="25" rx="4.5" ry="3.5"/><ellipse cx="26" cy="21" rx="4.5" ry="3.5"/></g>
+    <text x="55" y="27" font-size="22" font-weight="bold" font-family="monospace" letter-spacing="1.4">LOCAL SCORE WORKBENCH</text>
+    <use xlink:href="#word" y="64" x="6" fill="#ed32b9"/>
+    <use xlink:href="#word" y="58"/>
+    <text x="0" y="197" font-family="monospace" font-weight="bold" font-size="22" letter-spacing="1">MusicXML  /  ABC  /  .123  /  MIDI</text>
+  </g>
+  <path d="M602 32H1252V242H602Z" fill="#ed32b9"/>
+  <path d="M593 23H1243V233H593Z" fill="#fffde8" stroke="#121113" stroke-width="3"/>
+  <g fill="#121113">
+    <!-- 五线谱 · E4 G4 A4 G4 E4 -->
+    <g id="staff" transform="translate(616 60) scale(.076)">
+      <path d="M0 540H3737M0 720H3737M0 900H3737M0 1080H3737M0 1260H3737" stroke="#121113" stroke-width="20"/>
+      <use xlink:href="#g-clef" x="90" y="1080"/>
+      <use xlink:href="#meter-four" x="739" y="720"/>
+      <use xlink:href="#meter-four" x="739" y="1080"/>
+      <use xlink:href="#head" x="1332" y="1260"/>
+      <g fill="#a30070">
+        <use xlink:href="#head" x="1842" y="1080"/>
+        <use xlink:href="#head" x="2192" y="990"/>
+        <path d="M2045 1050V378M2395 960V333" stroke="#a30070" stroke-width="24"/>
+        <path d="M2035 360L2405 315V405L2035 450Z"/>
+      </g>
+      <use xlink:href="#head" x="2542" y="1080"/>
+      <use xlink:href="#head" x="3052" y="1260"/>
+      <path d="M1535 1230V630M2745 1050V450M3255 1230V630" stroke="#121113" stroke-width="24"/>
+      <path d="M3548 540H3576V1260H3548ZM3647 540H3737V1260H3647Z"/>
+    </g>
+    <g id="exchange" fill="none" stroke-width="6" stroke-linejoin="miter">
+      <path d="M918 118H961M949 105L962 118L949 131" stroke="#121113"/>
+      <path d="M962 140H919M931 127L918 140L931 153" stroke="#a30070"/>
+    </g>
+    <!-- 简谱 · 第二拍的两个八分音符共用一条减时线。 -->
+    <g id="jianpu" font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+      <text x="983" y="97" font-size="29" textLength="70" lengthAdjust="spacingAndGlyphs">1=C</text>
+      <g font-size="22" text-anchor="middle">
+        <text x="1084" y="83">4</text>
+        <path d="M1074 87H1094" stroke="#121113" stroke-width="2"/>
+        <text x="1084" y="106">4</text>
+      </g>
+      <g text-anchor="middle" font-size="51">
+        <text x="998" y="164">3</text>
+        <g fill="#a30070">
+          <text x="1050" y="164">5</text>
+          <text x="1087" y="164">6</text>
+          <path d="M1034 172H1103V176H1034Z"/>
+        </g>
+        <text x="1128" y="164">5</text>
+        <text x="1178" y="164">3</text>
+      </g>
+      <path d="M1206 119H1208V173H1206ZM1214 119H1221V173H1214Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+ca-certificates
+cmake
+g++
+libjpeg62-turbo-dev
+libpng-dev
+libtiff-dev
+make
+zlib1g-dev

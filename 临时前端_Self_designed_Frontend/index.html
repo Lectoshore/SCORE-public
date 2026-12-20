@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2fd32">
+  <title>SCORES · 乐谱</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/studio.js"></script>
+  <script defer src="/assets/edit.js"></script>
+</head>
+<body>
+  <a href="#workspace" class="skip">跳到工作台</a>
+  <header class="mast"><div class="bar">
+    <div class="brand"><img src="/assets/mark.svg" width="37" height="37" alt="">SCORES</div>
+    <a class="button nav" id="jump-to-demo" href="#examples">试用谱例 <span aria-hidden="true">↘</span></a>
+  </div></header>
+  <main id="workspace" tabindex="-1">
+    <div class="intro">
+      <h1>给乐谱换个写法<span aria-hidden="true">.</span></h1>
+      <p>在五线谱、首调简谱和 ABC 之间转换。点选五线谱或简谱上的音符，即可修改并重新出谱。</p>
+    </div>
+    <div class="desk">
+      <section class="panel source" aria-labelledby="input-title">
+        <header class="panel-head"><h2 id="input-title"><i aria-hidden="true"></i>输入乐谱</h2></header>
+        <div class="monitor" id="drop-zone">
+          <div class="monitor-copy">
+            <h3 id="source-name">把乐谱拖到这里</h3>
+            <p id="source-detail">图片、PDF、MIDI、MusicXML、ABC、.123</p>
+            <button id="choose" type="button" class="button choose">选择文件 <span aria-hidden="true">↑</span></button>
+          </div>
+          <figure class="score-slip" id="demo-slip">
+            <div class="key-change"><b>1=D</b><span aria-hidden="true">→</span><b>1=G</b></div>
+            <figcaption>第 3 小节转调</figcaption>
+          </figure>
+        </div>
+        <input id="source-file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.mid,.midi,.musicxml,.xml,.abc,.123" hidden>
+        <div class="source-foot"><span>每份 ≤ 8 MiB</span><span>图片与 PDF 最多 16 页</span></div>
+        <details id="input-abc" hidden><summary>查看 ABC 原谱（只读）</summary><pre id="input-abc-text"></pre></details>
+        <details id="supplement" hidden><summary>附加同版 notation.json</summary>
+          <div><label for="companion">旧版分文件交换谱的记谱补充文件</label><input type="file" id="companion" accept=".json,application/json"></div>
+        </details>
+        <div class="examples" id="examples">
+          <div id="demo-description">
+            <strong>转调练习 · D-G.123</strong>
+            <p>4 小节首调简谱，从 1=D 转到 1=G。</p>
+          </div>
+          <button type="button" id="use-demo" value="key-d-g" class="button" aria-describedby="demo-description">载入示例</button>
+        </div>
+        <p id="source-error" class="error" role="alert" hidden></p>
+      </section>
+      <section class="panel settings" aria-labelledby="settings-title">
+        <header class="panel-head"><h2 id="settings-title"><i aria-hidden="true"></i>转换设置</h2></header>
+        <form id="convert-form"><fieldset><legend>导出哪种格式？</legend>
+          <div class="formats">
+            <label><input type="radio" name="format" value="musicxml" checked><span><b>五线谱</b><small>MusicXML</small></span></label>
+            <label><input type="radio" name="format" value="123"><span><b>首调简谱</b><small>Dolce .123</small></span></label>
+            <label><input type="radio" name="format" value="abc"><span><b>ABC 乐谱</b><small>ABC 2.1</small></span></label>
+            <label><input type="radio" name="format" value="jianpu"><span><b>简谱 XML</b><small>MusicXML 4.0</small></span></label>
+          </div>
+        </fieldset>
+        <label id="source-kind-field" class="key-setting" for="source-kind" hidden>原件谱种<select id="source-kind">
+          <option value="auto">自动识别印刷谱</option><option value="staff">五线谱原件</option><option value="numbered">首调简谱原件</option>
+        </select></label>
+        <label id="edition-field" class="key-setting" hidden><span>对照已收录的公开五线谱版本</span><input id="compare-edition" type="checkbox"></label>
+        <label class="key-setting" for="key-choice">调性<select id="key-choice">
+          <option value="auto">自动 · 读取原谱并核对调号</option><option value="detect">按音符重新判断主调</option>
+        </select></label>
+        <label id="voices-field" class="key-setting" for="voices" hidden>五线谱声部<select id="voices">
+          <option value="auto">自动识别和弦与独立声部</option><option value="separate">按上下声部分写</option>
+        </select></label>
+        <p id="format-hint" class="format-hint">保留原谱的声部、节奏与记谱信息，可继续在打谱软件中编辑。</p>
+        <div class="deliver-note"><strong>同时生成</strong><p>五线谱 PDF 和首调简谱 SVG，供你核对排版与调号。</p></div>
+        <button class="button run" id="run" type="submit" disabled>开始转换 <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+      <section class="panel result" id="result" aria-labelledby="result-title">
+        <header class="panel-head"><h2 id="result-title"><i aria-hidden="true"></i>转换结果</h2></header>
+        <div class="result-inner">
+          <ol class="steps" aria-label="转换进度"><li>读取原谱</li><li>回读校验</li><li>绘制谱面</li></ol>
+          <p id="status" aria-live="polite" role="status">选择文件或载入示例后，即可开始转换。</p>
+          <p id="result-meta" hidden></p><a id="edition-source" class="full" target="_blank" rel="noopener" hidden></a><p id="warning" class="error" hidden></p>
+          <div id="downloads" class="downloads" hidden></div>
+          <details id="source-review" hidden><summary>对照识读原页</summary>
+            <label class="key-setting" for="original-page">原件页码<select id="original-page"></select></label>
+            <a id="original-link" target="_blank" rel="noopener">单独打开此页 ↗</a>
+            <div class="original-scroll"><img id="original-image" alt="上传原件的谱页"></div>
+          </details>
+          <div id="edit-launch" class="downloads" hidden>
+            <button id="open-staff" class="button" type="button">编辑五线谱</button>
+            <button id="open-numbered" class="button" type="button">编辑简谱</button>
+          </div>
+          <a id="previous" class="full" hidden>返回上一版</a>
+          <details id="abc-read" hidden><summary>查看 ABC 正文</summary><pre id="abc-body"></pre></details>
+          <div id="preview" hidden>
+            <div class="switch" aria-label="选择谱面预览" role="group">
+              <button type="button" id="view-staff" aria-pressed="true">五线谱预览</button>
+              <button type="button" id="view-numbered" aria-pressed="false">首调简谱预览</button>
+            </div>
+            <label id="staff-page-field" class="key-setting" hidden>五线谱页<select id="staff-page"></select></label>
+            <div class="viewport"><img id="preview-image" alt="转换结果的谱面预览"></div>
+            <a id="full-view" class="full" target="_blank" rel="noopener noreferrer">打开完整谱面 ↗</a>
+          </div>
+        </div>
+      </section>
+      <section id="edit-panel" class="panel editing" aria-labelledby="edit-title" hidden>
+        <header class="panel-head"><h2 id="edit-title"><i aria-hidden="true"></i>修改谱面</h2></header>
+        <div class="edit-body">
+          <div class="edit-heading"><div class="switch" role="group" aria-label="编辑视图">
+            <button id="edit-staff" type="button" aria-pressed="true">五线谱</button>
+            <button id="edit-numbered" type="button" aria-pressed="false">首调简谱</button>
+          </div><span id="edit-version"></span></div>
+          <p class="edit-guide">点选谱上的音符或休止符，选择修改后保存。每次保存都会生成一个可回看的版本。</p>
+          <div class="locator">
+            <label>声部<select id="edit-part"></select></label>
+            <label>小节<select id="edit-bar"></select></label>
+            <label id="page-field">五线谱页<select id="edit-page"></select></label>
+          </div>
+          <div class="edit-grid">
+            <div id="score-stage">
+              <iframe id="edit-sheet" sandbox="allow-same-origin" title="可点选音符的五线谱"></iframe>
+              <div id="number-stage" hidden><p id="number-caption"></p><div id="number-notes" aria-label="当前小节的简谱音符"></div></div>
+            </div>
+            <div class="edit-controls">
+              <h3 id="selected-note">点选一个音符</h3><p id="edit-position"></p>
+              <div class="note-nav"><button class="button" type="button" id="prev-note">上一音</button><button class="button" type="button" id="next-note">下一音</button></div>
+              <label for="edit-op">修改操作</label><select id="edit-op"></select>
+              <button class="button run" id="save-edit" type="button" disabled>保存修改并出谱 <span aria-hidden="true">→</span></button>
+              <p id="edit-message" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <noscript>请启用 JavaScript 以上传、转换和预览乐谱。</noscript>
+  </main>
+</body></html>
