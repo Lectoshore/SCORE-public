@@ -1,0 +1,65 @@
+name: scores
+# 两端共享同一个本地镜像。宿主机只开放回环端口，不挂载源码或 Docker 守护进程。
+x-app: &app
+  image: "${COMPOSE_PROJECT_NAME:-scores}-app:local"
+  platform: linux/amd64
+  pull_policy: never
+  user: "10001:10001"
+  read_only: true
+  init: true
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  restart: unless-stopped
+
+services:
+  worker:
+    <<: *app
+    build:
+      context: .
+      platforms: [linux/amd64]
+    command: ["python", "-B", "-u", "临时前端_Self_designed_Frontend/compose_worker.py"]
+    network_mode: none
+    cpus: 2
+    mem_limit: 4g
+    pids_limit: 180
+    shm_size: 256m
+    tmpfs:
+      - /tmp:mode=1777,size=256m
+    volumes:
+      - exchange:/exchange
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /exchange/worker.sock"]
+      interval: 5s
+      timeout: 4s
+      retries: 8
+      start_period: 10s
+
+  web:
+    <<: *app
+    depends_on:
+      worker:
+        condition: service_healthy
+    environment:
+      SCORES_WORKER_SOCKET: /exchange/worker.sock
+    ports:
+      - "127.0.0.1:${SCORES_PORT:-18889}:18889"
+    mem_limit: 768m
+    pids_limit: 64
+    tmpfs:
+      - /tmp:mode=1777,size=128m
+      - /opt/scores/临时他人测试存放/运行/tmp:mode=1777,size=128m
+      - /opt/scores/临时他人测试存放/验收:mode=1777,size=128m
+    volumes:
+      - exchange:/exchange
+      - tasks:/opt/scores/临时他人测试存放/任务
+    healthcheck:
+      test: ["CMD", "python", "-B", "-c", "import json,urllib.request as u; base='http://127.0.0.1:18889'; assert json.load(u.urlopen(base+'/health',timeout=3))['service']=='SCORES' and u.urlopen(base+'/assets/studio.js',timeout=3).read(1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+volumes:
+  tasks:
+  exchange:
