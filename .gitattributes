@@ -1,0 +1,15 @@
+* -text
+*.py text eol=lf
+*.sh text eol=lf
+*.command text eol=lf
+*.cmd text eol=crlf
+*.md text eol=lf
+*.yaml text eol=lf
+# 第三方原件按上游文件摘要校验，保留 CRLF 和空白。
+Transferring_谱互转/tools/abc/*.py -text !eol -whitespace
+Transferring_谱互转/tools/musicxml4/*.xsd -text !eol -whitespace
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+deploy/build/*.txt text eol=lf
+deploy/ocr/*.apt text eol=lf
+deploy/weights.sha256 text eol=lf

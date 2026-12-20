@@ -1,0 +1,63 @@
+# 本机凭据、盘点清单和运行数据。上传原件、历史任务、截图及服务日志全部留在本机。
+/MS.key
+/.env
+/开源前检查/
+/临时他人测试存放/
+/SCORE-empty-directories.tar.gz
+/THIRD_PARTY.md
+/开发约定.md
+
+# 只允许四小节转调练习随工作台发布。公开出版谱索引另由 prepare_editions.py 生成。
+/示例/*
+!/示例/D-G.123
+
+# 旧副本升级后，原目录可能还留有金标和历史成品。
+/可编辑谱互转_金标十首_20261210
+# 本地金标、验收中间件和可逆交换成品，生产代码与排版工具仍跟踪。
+/Transferring_谱互转/baseline/
+/Transferring_谱互转/display/
+/Transferring_谱互转/edit-example/
+/Transferring_谱互转/masters/
+/Transferring_谱互转/native-cross/
+/Transferring_谱互转/sources/
+/Transferring_谱互转/supplementary/
+/Transferring_谱互转/validated/
+/Transferring_谱互转/tools/gold-tonality.json
+/Transferring_谱互转/实验报告.md
+/Transferring_谱互转/逐首成绩.tsv
+
+# MIDI 基线仅发布驱动脚本和说明，保留 tools/midi-baseline 软链的目标。
+/ABC与MIDI互转基线_abc-midi-baseline/*
+!/ABC与MIDI互转基线_abc-midi-baseline/使用说明_README.md
+!/ABC与MIDI互转基线_abc-midi-baseline/实验_midi2abc工具族_20261021/
+/ABC与MIDI互转基线_abc-midi-baseline/实验_midi2abc工具族_20261021/*
+!/ABC与MIDI互转基线_abc-midi-baseline/实验_midi2abc工具族_20261021/脚本_工具族驱动_20261021_scripts/
+!/ABC与MIDI互转基线_abc-midi-baseline/实验_midi2abc工具族_20261021/说明_README.md
+/往返试验_roundtrip.*/
+/.conda/verification/roundtrip.*/
+
+# 开发前缀和下载缓存仅保存在本机，安装包与模型在首次构建时获取。
+/.conda/
+/.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+*.log
+*.key
+*.p12
+*.pfx
+*.pem
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+/deploy/runtime/
+/Transferring_谱互转/tools/dolce/*
+!/Transferring_谱互转/tools/dolce/README.md
+/deploy/ocr/build/
+/deploy/ocr/install/
+/deploy/ocr/*.tar.gz
+/deploy/ocr/leptonica-*/
+/deploy/ocr/tesseract-*/

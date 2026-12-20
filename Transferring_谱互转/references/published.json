@@ -1,0 +1,40 @@
+{
+  "lc6772888.mscx": {
+    "source": "scores/Fauré,_Gabriel/3_Songs,_Op.7/3_Barcarolle/lc6772888.mscx",
+    "url": "https://raw.githubusercontent.com/OpenScore/Lieder/38c5db510224d9facdc4b08d741fc788cfb58ea8/scores/Faur%C3%A9%2C_Gabriel/3_Songs%2C_Op.7/3_Barcarolle/lc6772888.mscx",
+    "musescore": "https://musescore.com/openscore-lieder-corpus/scores/6772888",
+    "bass_measures_with_two_dotted_quarters": [
+      1,
+      2,
+      13,
+      15,
+      16,
+      19,
+      20,
+      31,
+      33,
+      34,
+      37,
+      38
+    ],
+    "sha256": "8dfb0dee5a6d70cea56315c3917b0b4098de9ba2b8defa467165392d3f58bc4d",
+    "score_page": "https://musescore.com/score/6772888"
+  },
+  "lc6320420.mscx": {
+    "source": "scores/Brahms,_Johannes/2_Gesänge,_Op.91/2_Geistliches_Wiegenlied/lc6320420.mscx",
+    "url": "https://raw.githubusercontent.com/OpenScore/Lieder/38c5db510224d9facdc4b08d741fc788cfb58ea8/scores/Brahms%2C_Johannes/2_Ges%C3%A4nge%2C_Op.91/2_Geistliches_Wiegenlied/lc6320420.mscx",
+    "musescore": "https://musescore.com/openscore-lieder-corpus/scores/6320420",
+    "bass_measures_with_two_dotted_quarters": [
+      7,
+      44,
+      46,
+      48,
+      121,
+      123,
+      125,
+      151
+    ],
+    "sha256": "6e5e31167554706e826f942537627591949ce2270777ddf678addb92027d34b9",
+    "score_page": "https://musescore.com/score/6320420"
+  }
+}

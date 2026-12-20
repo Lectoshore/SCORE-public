@@ -1,0 +1,34 @@
+{
+  "url": "https://raw.githubusercontent.com/musescore/MuseScore/v4.6.5/share/instruments/instruments.xml",
+  "definitions": {
+    "flute": {
+      "clef": "G",
+      "pPitchRange": "59-98"
+    },
+    "electric-guitar": {
+      "clef": "G8vb",
+      "pPitchRange": "40-88"
+    },
+    "bass-guitar": {
+      "transposingClef": "F",
+      "concertClef": "F8vb",
+      "pPitchRange": "28-67",
+      "transposeDiatonic": "-7",
+      "transposeChromatic": "-12"
+    },
+    "electric-bass": {
+      "transposingClef": "F",
+      "concertClef": "F8vb",
+      "pPitchRange": "28-67",
+      "transposeDiatonic": "-7",
+      "transposeChromatic": "-12"
+    },
+    "contrabass": {
+      "transposingClef": "F",
+      "concertClef": "F8vb",
+      "pPitchRange": "24-67",
+      "transposeDiatonic": "-7",
+      "transposeChromatic": "-12"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# 构建采用白名单，不发送 .git、凭据、宿主环境、原件、历史任务或金标。
+**
+!Dockerfile
+!LICENSE
+!README.md
+!deploy/build/*
+!deploy/ocr/*
+!deploy/licenses/**
+!SECURITY.md
+!deploy/weights.sha256
+!deploy/smoke.py
+!临时前端_Self_designed_Frontend/*.py
+!临时前端_Self_designed_Frontend/*.sh
+!临时前端_Self_designed_Frontend/index.html
+!临时前端_Self_designed_Frontend/assets/*
+!示例/D-G.123
+!Transferring_谱互转/*.py
+!Transferring_谱互转/references/*
+!Transferring_谱互转/tools/abc/*.py
+!Transferring_谱互转/tools/musicxml4/*
+!Transferring_谱互转/tools/dolce/README.md
+!Transferring_谱互转/tools/*.mss
+!Transferring_谱互转/tools/versions.json
+!ABC与MIDI互转基线_abc-midi-baseline/实验_midi2abc工具族_20261021/脚本_工具族驱动_20261021_scripts/toolabc*.py
+**/__pycache__/
+**/*.pyc
