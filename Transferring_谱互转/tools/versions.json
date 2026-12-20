@@ -1,0 +1,82 @@
+{
+  "python": "Python 3.12.16",
+  "abc2xml": 245,
+  "xml2abc": 143,
+  "dolce": {
+    "version": "0.9.0",
+    "runtime_image": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+    "release": "https://github.com/lodebar2026/dolce/releases/tag/v0.9.0"
+  },
+  "musescore": {
+    "version": "4.6.5",
+    "release": "https://github.com/musescore/MuseScore/releases/tag/v4.6.5",
+    "appimage": {
+      "path": ".conda/tools/musescore-4.6.5/MuseScore.AppImage",
+      "sha256": "193daa0ea18bcfa90a47145a842275b8069b7b2b8d153e562b15fab5fe50fcaf",
+      "bytes": 180517368
+    }
+  },
+  "musicxml_schema_version": "4.0",
+  "files": [
+    {
+      "path": "Transferring_谱互转/tools/abc/abc2xml.py",
+      "sha256": "baec0a62223b9d2e1c3ca690737f71fbcaaa51012a4ef5af4dcfaeda79d35e87",
+      "bytes": 134010
+    },
+    {
+      "path": "Transferring_谱互转/tools/abc/pyparsing.py",
+      "sha256": "18ed9b200ae4e53198c672c5a2f173120bbec146d199a8e00bf457179008f386",
+      "bytes": 154248
+    },
+    {
+      "path": "Transferring_谱互转/tools/abc/xml2abc.py",
+      "sha256": "c96bd73c6bbba77586113307031bb12e19de974dfd02845d0e215f44e969e71a",
+      "bytes": 94348
+    },
+    {
+      "path": "Transferring_谱互转/tools/dolce/Bravura.otf",
+      "sha256": "b0f5e2c152f90e86f97d0ba9149e784988190978d171cea6bc5ac4862eb87763",
+      "bytes": 513240
+    },
+    {
+      "path": "Transferring_谱互转/tools/dolce/BravuraText.otf",
+      "sha256": "5a4c1ddd317c202abdc9d240b5fd97daa06b070cea4916c328ae877a1e6ea180",
+      "bytes": 2600
+    },
+    {
+      "path": "Transferring_谱互转/tools/dolce/README.md",
+      "sha256": "145a762b78924684392b0cddf893c20f73bb5ebfc108cbe8d17dd6528121c794",
+      "bytes": 3320
+    },
+    {
+      "path": "Transferring_谱互转/tools/dolce/dolce",
+      "sha256": "472a146a0320ce5bac0570b7017709141eca96a46ce0344b4d52b0ff6cd3e324",
+      "bytes": 63733448
+    },
+    {
+      "path": "Transferring_谱互转/tools/dolce/libpdfium.so",
+      "sha256": "f728930966f503652b92acc89b9374a2eeca00ce42e26dccd3e4b5c5161b2d64",
+      "bytes": 7645184
+    },
+    {
+      "path": "Transferring_谱互转/tools/musicxml4/catalog.xml",
+      "sha256": "0cf33f1bbaff7700dc5e1bd8208445285cffd7076812e223bd9f3a10575db077",
+      "bytes": 231
+    },
+    {
+      "path": "Transferring_谱互转/tools/musicxml4/musicxml.xsd",
+      "sha256": "bfe37ed25a9ec00e6f2591d53df260b84efe12aed209ba3ac0a76f9287665a99",
+      "bytes": 379505
+    },
+    {
+      "path": "Transferring_谱互转/tools/musicxml4/xlink.xsd",
+      "sha256": "6e601f8eeb41618b50e4c7f944dff754e57ea43b602755470dda24c9c2f6df92",
+      "bytes": 2280
+    },
+    {
+      "path": "Transferring_谱互转/tools/musicxml4/xml.xsd",
+      "sha256": "616a3077df5cfc954ac74a75abe9697b95eef7a85dbe09367d995a483e840eb5",
+      "bytes": 5695
+    }
+  ]
+}

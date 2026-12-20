@@ -1,0 +1,6 @@
+7b992d9f61e857e3d70380566c2cda55a018bc1acca08ccbaab31661917d4001  .conda/tools/omr/models/ch_PP-OCRv4_det_infer.onnx
+94eb7cc2ffa158a1a287bef9ac972ea59ec1ef59d5ca7eac85b3d2c84963d4e8  .conda/tools/omr/models/ch_PP-OCRv6_small_rec_infer.onnx
+b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d  .conda/tools/omr/models/ppocrv6_dict.txt
+daa0c97d651c19fba3b25e81317cd697e9908c8208090c94c3905381c23fc047  .conda/tools/omr/tessdata/eng.traineddata
+9b35257edea808ec80a8bcd48882d174b107152d9640b5ca33e1365593cff2a5  .conda/tools/omr/audiveris-5.11.0/opt/audiveris/lib/app/audiveris.jar
+7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2  /usr/share/tesseract-ocr/5/tessdata/eng.traineddata
